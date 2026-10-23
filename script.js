@@ -51,3 +51,34 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 revealElements.forEach((element) => observer.observe(element));
+
+// Interactive Skills Filter
+const filterButtons = document.querySelectorAll('.skills-filter-btn');
+const skillCards = document.querySelectorAll('.skills-grid .skill-category');
+
+filterButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+
+        skillCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+                card.style.display = 'flex';
+                card.classList.add('visible');
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 20);
+            } else {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.96)';
+                setTimeout(() => {
+                    card.style.display = 'none';
+                }, 220);
+            }
+        });
+    });
+});
+
